@@ -13,3 +13,5 @@ RUN pip install --no-cache-dir -r requirements.txt
 COPY app ./app
 
 EXPOSE 8000
+
+CMD ["sh", "-c", "python -c 'from app.main import app; from app.database.connection import Base, engine; Base.metadata.create_all(bind=engine)' && uvicorn app.main:app --host 0.0.0.0 --port ${PORT:-10000}"]
