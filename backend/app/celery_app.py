@@ -1,6 +1,5 @@
 
 import os
-
 from celery import Celery
 
 BROKER_URL = os.getenv(
